@@ -1,0 +1,7 @@
+{
+  "package": "shop-monitor",
+  "version": "0.0.1",
+  "author": "Keneanung",
+  "title": "Achaea shop inventory movement monitor",
+  "outputFile": true
+}

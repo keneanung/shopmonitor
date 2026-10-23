@@ -1,0 +1,42 @@
+[ 
+  {
+    "name": "Shop list header",
+    "patterns": [
+      {
+        "pattern": "^[-]+\\(Item\\)[-]+\\(Description\\).+\\(Price\\)$",
+        "type": "regex"
+      }
+    ],
+    "script": "if keneanung and keneanung.shopMonitor and keneanung.shopMonitor.runtime then keneanung.shopMonitor.runtime.beginScan() end"
+  },
+  {
+    "name": "Shop section header",
+    "patterns": [
+      {
+        "pattern": "^\\[[^\\]]+\\]$",
+        "type": "regex"
+      }
+    ],
+    "script": "if keneanung and keneanung.shopMonitor and keneanung.shopMonitor.runtime then keneanung.shopMonitor.runtime.captureSectionLine() end"
+  },
+  {
+    "name": "Shop item line",
+    "patterns": [
+      {
+        "pattern": "^\\s*\\S+\\s+.+\\s+\\d+\\s+\\d+gp(?:\\s+ea)?\\s*$",
+        "type": "regex"
+      }
+    ],
+    "script": "if keneanung and keneanung.shopMonitor and keneanung.shopMonitor.runtime then keneanung.shopMonitor.runtime.captureItemLine(line) end"
+  },
+  {
+    "name": "Shop wrapped line",
+    "patterns": [
+      {
+        "pattern": "^\\s+\\([^\\)]*\\)\\s*$",
+        "type": "regex"
+      }
+    ],
+    "script": "if keneanung and keneanung.shopMonitor and keneanung.shopMonitor.runtime then keneanung.shopMonitor.runtime.captureWrappedLine(line) end"
+  }
+]
